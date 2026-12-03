@@ -66,11 +66,6 @@ You only need to download one installer file.
 7. The installation completed as shown in the figure below. Click Finish. 
 ![finite_element_analysis_welsim_windows_install7](../../img/12_install_win/install_win_07.PNG "WELSIM Installation Completed.")
 
-### Keeping WELSIM up to date
-After WELSIM is installed, you do not need to visit the website for every new version. Open WELSIM and select **Help -> Check for Updates**. The application reports whether a newer release is available. Since 2026R3 (3.4), you can let WELSIM download the new installer and start the upgrade directly from the dialog; the existing installation is updated in place and your project files are not touched.
-
-The same mechanism installs third-party helper applications: **Tools -> Install third-party software...** downloads and configures external post-processing tools and optional solvers inside WELSIM.
-
 
 ## Activating the WELSIM
 In this section, assuming you already received the license file wsimkey.dat. To activate WELSIM on your computer with client licensing, you can follow the steps below:

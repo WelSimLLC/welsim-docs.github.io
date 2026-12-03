@@ -113,6 +113,7 @@ sudo apt install openmpi-bin libomp-dev
 ![finite_element_analysis_welsim_linux_run](../../img/11_install_linux/welsimLinuxRun01.png "WELSIM user interface on Linux Ubuntu 16.04 LTS.")
 
 
+
 ## Uninstalling the software
 To uninstall WELSIM, you can browse file explorer into the installation folder, and double click on the Uninstaller. Following the instructions on the Uninstaller, you can remove the application from your computer. 
 
