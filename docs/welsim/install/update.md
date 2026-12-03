@@ -2,7 +2,9 @@
 
 WELSIM can check for new versions from inside the application on both Windows and Linux. After WELSIM is installed, you do not need to visit the website for every new version: open WELSIM and select **Help -> Check for Updates**. The dialog compares the installed version against the latest public release (beta releases included when enabled in the preferences) and reports whether a newer release is available.
 
-![finite_element_analysis_welsim_check_updates](../../img/12_install_win/welsim_check_for_updates.png "Check for Updates dialog.")
+<div align="center">
+<img src="../../../img/12_install_win/welsim_check_for_updates.png" alt="finite_element_analysis_welsim_check_updates" title="Check for Updates dialog." width="60%">
+</div>
 
 ## Automatic upgrade
 
