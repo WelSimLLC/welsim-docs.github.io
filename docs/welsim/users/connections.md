@@ -74,3 +74,19 @@ This feature provides you a command to quickly swap master and target geometries
 
 
 
+### Contact Search
+Instead of creating a **Contact Pair** and selecting its Target and Master geometries by hand, you can let WELSIM detect contacting surfaces automatically. After the mesh is generated, run **FEM menu → Search Contacts**. WELSIM scans the surface elements of all parts in the model and creates one **Contact Pair** object per detected pair under the **Connections** object. Each generated pair is named after the two parts (for example `Part1_to_Part2`), with the contacting faces already filled into its Target Geometry and Master Geometry properties. You can then edit the pair's type (Bonded, Frictionless, Frictional) and other settings like any manually created contact.
+
+The search behavior is controlled by three properties on the **Connections** object:
+
+* **Contact Detection Distance**: the maximum gap between two surfaces that still counts as contact. The default is 1e-3. Increase it to bond parts that are modeled with a small clearance.
+* **Contact Detection Angle**: the maximum deviation between the two surface normals for a near contact to be accepted. The default is 35[Deg]; surfaces whose normals point in opposite directions (facing each other) have a deviation of 0.
+* **Contact Detection Group By**: how the detected surface pairs are combined into Contact Pair objects:
+    * **By Parts** (default): all contacting faces between the same two parts are merged into a single Contact Pair.
+    * **By Surface Pairs**: each contacting face pair becomes its own Contact Pair, which is convenient when different faces of the same part pair need different contact settings.
+
+A few notes:
+
+* The mesh must be generated before the search, because the detection works on mesh surface elements.
+* Surfaces that touch face-to-face (zero gap) are detected without any distance setting. Solids that interpenetrate are also bonded across the penetration region, while pure vertex- or edge-only touching (for example two parts with flush coplanar faces that share nothing but an edge line) is intentionally ignored.
+* Running the search again adds new Contact Pair objects; it does not delete the existing ones. Remove obsolete pairs before re-running after model changes.
