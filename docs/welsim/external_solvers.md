@@ -26,7 +26,7 @@ Details of each supported solver are provided in the table below. This table inc
 
 Due to restrictions of the GNU open-source license, *Elmer FEM*, *OpenRadioss*, *CalculiX*, and *LAMMPS* are not included in WELSIM's installer and require users to download them independently. You can configure these solvers through the Preferences in WELSIM. Alternatively, **Tools -> Install third-party software...** downloads and configures supported helper applications (external post-processing tools and some solvers) from within WELSIM automatically.
 
-*CalculiX* results are read from the `.frd` file of the run, and *Elmer FEM* results from the `elmer_welsim.result` (or `elmer_welsim.rst`) file written next to the case; both appear in the WELSIM result tree like any other study.
+*CalculiX* results are read from the `.frd` file of the run, and *Elmer FEM* results from the `elmer_welsim.rst` result file (with `scalars.dat` for saved scalars) written next to the case; both appear in the WELSIM result tree like any other study.
 
 
 ## Elmer FEM
@@ -58,7 +58,23 @@ The following WELSIM material properties are written into the Elmer deck: Densit
 
 ### Results
 
-After the run WELSIM imports `elmer_welsim.result` (or `elmer_welsim.rst`) into the result tree: nodal quantities such as temperature, displacement, stress, strain, velocity and pressure display like any other study. Quantities saved by a **Save Scalars** equation (`scalars.dat` with its `scalars.dat.names` sidecar) are imported as curves of time or iteration.
+The deck WELSIM writes asks Elmer, for every analysis type, to produce all the result variables that its solver supports — not only the basic unknowns. The structural deck carries `Calculate Stresses`, `Calculate Strains` and `Calculate Principal`; the transient structural deck also carries `Calculate Velocities`; the static-electrical deck carries `Calculate Electric Field`, `Calculate Electric Flux` and `Calculate Electric Energy`; the magnetostatic deck carries `Calculate Magnetic Flux` (with its absolute value) and `Calculate Joule Heating`. Elmer writes those variables into both the ASCII result file and the VTU files. The deck also makes Elmer produce everything the post-processor needs in the study folder: the ASCII result file `elmer_welsim.rst` (the `ascii output` flag is written automatically, so the results can be read back on any machine), one VTU file per saved step (`elmer_welsim_t0001.vtu`, …; the `t0001` suffix is the set number) for external viewers such as ParaView, and `scalars.dat` with its `scalars.dat.names` column map when the study contains a **Save Scalars** equation. Elmer does not write a file for the initial state; WELSIM shows set 0 as an all-zero state so the animation starts from the undeformed model.
+
+WELSIM reads `elmer_welsim.rst` back into the result tree, like any other study. Add a result row under the solution node — **Temperature**, **Displacement**, **Stress**, **Strain**, **Voltage**, **E-Field**, and so on — and choose *Evaluate*: WELSIM draws the contour on the model and reports the minimum and maximum values in the row properties. The mapped quantities are:
+
+| Field | Displayed quantities |
+| --- | --- |
+| Heat transfer | Temperature |
+| Structure | Displacement; von Mises stress (individual components selectable); strain (equivalent and individual components); elastic strain energy. The deck also exports principal stresses, the Tresca stress and — in transient studies — the displacement velocity; they are stored with the results and appear in the VTU files for ParaView |
+| Electric | Potential (Voltage), Electric field (with magnitude), Electric flux density, Electric field energy density, Electric force density |
+| Magneto-dynamics | Vector potential, Magnetic flux density, Magnetic field strength (with magnitudes); Joule heating is stored with the results and appears in the VTU files |
+| Flow | Velocity, Pressure |
+
+Transient and multi-step studies save several result sets (WELSIM writes Elmer's `Timestep` cards from the load-step table and saves the requested number of sets per step). A result row can evaluate any set by its set number, and the animation control steps through the sets like for a built-in study.
+
+### Log data, tables and charts
+
+Elmer's result file also carries the solution history: one record per saved step. Selecting the solution node shows this history in the **Tabular Data** dock — one row per saved step with the saved time, plus the minimum and maximum of each evaluated quantity — and the linked **Chart** view draws the same rows as curves, so convergence and time histories are read from the chart exactly as for built-in solvers. When the study uses a **Save Scalars** equation, every column of `scalars.dat` (named by the sidecar file, for example the potential difference or coil current of an electric circuit) becomes an extra column in that table and an extra curve in the chart. If the solver fails, the solver output tail is shown in the message report instead.
 
 
 ## Script export

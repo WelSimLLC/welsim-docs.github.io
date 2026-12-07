@@ -11,7 +11,7 @@ Three front ends share that one API:
 | --- | --- | --- |
 | [Python Console](#python-console) | Inside the WELSIM window | Quick automation, checking a model, learning the API |
 | [WsmCli](#command-line-host-wsmcli) | Command line, no GUI | Batch runs, regression jobs, CI |
-| [MCP server](#mcp-server-for-ai-agents) | Command line, talks to the open WELSIM window | AI agents (Claude, Hermes and other MCP clients) |
+| [MCP server](#mcp-server-for-ai-agents) | Command line, talks to the open WELSIM window | AI agents (any MCP client) |
 
 All three need the **Scripting & AI (MCP)** component of the installer, which installs
 the Python runtime in `<install dir>\python`, the automation scripts in
@@ -103,9 +103,8 @@ Requirements: WELSIM running, and Python 3.14 with the MCP SDK
 (`python -m pip install mcp`). Any Python 3 that can import the shipped scripts works
 for the console and `WsmCli` as well.
 
-Point your MCP client at `<install dir>\mcp\welsim_mcp_server.py`:
-
-=== "Claude Desktop, Claude Code and other JSON clients"
+Point your MCP client at `<install dir>\mcp\welsim_mcp_server.py`. A client configured in
+JSON writes:
 
     ```json
     {
@@ -118,15 +117,8 @@ Point your MCP client at `<install dir>\mcp\welsim_mcp_server.py`:
     }
     ```
 
-=== "Hermes Agent (`config.yaml`)"
-
-    ```yaml
-    mcp_servers:
-      welsim:
-        command: "C:/path/to/python.exe"
-        args: ["C:/Program Files/WELSIM/mcp/welsim_mcp_server.py"]
-        timeout: 300
-    ```
+A client configured in YAML writes the same settings under `mcp_servers:` — the same
+`command` and `args`, plus an optional `timeout: 300` (seconds) for long-running commands.
 
 The agent sees a small set of generic tools rather than one tool per WELSIM command:
 
