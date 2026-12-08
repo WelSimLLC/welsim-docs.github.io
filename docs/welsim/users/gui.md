@@ -421,11 +421,11 @@ The items of the Electromagnetic menu is shown in Figure below.
 ### Tools menu
 The TOOLS menu includes the following actions:
 
-* Generate Report: creates a complete engineering analysis report of the current project, including materials, geometry, mesh, study settings, boundary conditions and result figures. See [Generating analysis reports](results.md#generating-analysis-reports).
+* Generate Report: creates a complete engineering analysis report of the current project, including materials, geometry, mesh, study settings, boundary conditions and result figures. See [Generating analysis reports](../results/overview.md#generating-analysis-reports).
 * Export Solver Scripts...: generates the solver input files of the selected solvers into a designated directory without running the solve.
 * Read Result Files...: imports external result files into the current project.
 * Reveal Files in Explorer: opens the local directory that contains project files.
-* Install third-party software...: downloads and installs helper applications such as external post-processing tools. See [Installing third-party software](results.md#installing-third-party-software).
+* Install third-party software...: downloads and installs helper applications such as external post-processing tools. See [Installing third-party software](../results/overview.md#installing-third-party-software).
 
 The items of the Tools menu is shown in Figure below.
 

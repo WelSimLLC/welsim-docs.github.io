@@ -170,7 +170,22 @@ nav:
       - Setting connections: welsim/users/connections.md
       - Configuring study settings: welsim/users/study.md
       - Setting up boundary conditions: welsim/users/bcs.md
-      - Using results: welsim/users/results.md
+      - Using results:
+        - Overview: welsim/results/overview.md
+        - Structural results: welsim/results/result_structural.md
+        - Thermal results: welsim/results/result_thermal.md
+        - Electromagnetic results: welsim/results/result_electromagnetic.md
+        - Fluid results: welsim/results/result_fluid.md
+        - Acoustic results: welsim/results/result_acoustic.md
+      - Third-party solvers:
+        - CalculiX: welsim/solvers/calculix.md
+        - Elmer: welsim/solvers/elmer.md
+        - LAMMPS: welsim/solvers/lammps.md
+        - MFEM: welsim/solvers/mfem.md
+        - openEMS: welsim/solvers/openems.md
+        - OpenFOAM: welsim/solvers/openfoam.md
+        - Palace: welsim/solvers/palace.md
+        - SU2: welsim/solvers/su2.md
       - External solvers: welsim/external_solvers.md
       - Scripting and automation: welsim/scripting.md
       - Objects reference: welsim/users/objects.md

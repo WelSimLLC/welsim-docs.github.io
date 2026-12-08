@@ -550,23 +550,23 @@ The Properties View for this object include the following:
 The Result objects define the simulation output for displaying and analyzing the results from a solution.
 
 ### Application objects
-[Deformation](results.md/#deformation),
-[Stress](results.md/#stress),
-[Strain](results.md/#strain),
-[Acceleration](results.md/#acceleration),
-[Velocity](results.md/#velocity),
-[Rotation](results.md/#rotation),
-[Reaction Force](results.md/#reaction-force),
-[Reaction Moment](results.md/#reaction-moment),
-[Temperature](results.md/#temperature),
-[Voltage](results.md/#voltage),
-[Electric Field](results.md/#electric-field),
-[Electric Displacement](results.md/#electric-displacement),
-[Electromagnetic Energy Density](results.md/#electromagnetic-energy-density),
-[Magnetic Potential](results.md/#magnetic-potential),
-[Magnetic Flux Density](results.md/#magnetic-flux-density),
-[Magnetic Field](results.md/#magnetic-field),
-[User-Defined Result](results.md/#user-defined-result).
+[Deformation](../results/result_structural.md/#deformation),
+[Stress](../results/result_structural.md/#stress),
+[Strain](../results/result_structural.md/#strain),
+[Acceleration](../results/result_structural.md/#acceleration),
+[Velocity](../results/result_structural.md/#velocity),
+[Rotation](../results/result_structural.md/#rotation),
+[Reaction Force](../results/result_structural.md/#reaction-force-probe),
+[Reaction Moment](../results/result_structural.md/#reaction-moment-probe),
+[Temperature](../results/result_thermal.md/#temperature),
+[Voltage](../results/result_electromagnetic.md/#voltage),
+[Electric Field](../results/result_electromagnetic.md/#electric-field),
+[Electric Displacement](../results/result_electromagnetic.md/#electric-displacement),
+[Electromagnetic Energy Density](../results/result_electromagnetic.md/#energy-density),
+[Magnetic Potential](../results/result_electromagnetic.md/#magnetic-potential),
+[Magnetic Flux Density](../results/result_electromagnetic.md/#magnetic-flux-density),
+[Magnetic Field](../results/result_electromagnetic.md/#magnetic-field),
+[User-Defined Result](../results/overview.md/#user-defined-results).
 
 ### Tree dependencies
 
@@ -577,7 +577,7 @@ The Result objects define the simulation output for displaying and analyzing the
 Appears by default when you start the WELSIM application.
 
 ### Object properties
-The properties may vary for different result types. The following lists the properties that may be shown for the most of Result objects. See the [Using results](results.md) section for more information.
+The properties may vary for different result types. The following lists the properties that may be shown for the most of Result objects. See the [Using results](../results/overview.md) section for more information.
 
 | Property Name | Description |
 | ------------- | ----------- |

@@ -139,7 +139,7 @@ WelSimFemSolver2 Completed !!
 
 
 ## Evaluating results
-The WELSIM application provides fully integrated result review module, and you can evaluate simulation results with no need of other software tools. Depends on the analysis type, various results are available for you to examine solutions. The [Using Results](results.md) section lists all available results that may be used in the post-processing.
+The WELSIM application provides fully integrated result review module, and you can evaluate simulation results with no need of other software tools. Depends on the analysis type, various results are available for you to examine solutions. The [Using Results](../results/overview.md) section lists all available results that may be used in the post-processing.
 
 The following lists the methods to add result objects:
 
@@ -156,7 +156,7 @@ The following result types are available:
 * Contour results: Displays a contour plot of result over geometry surface.
 * Probe results: Displays an annotation of the target area, and shows results in the Properties view. 
 
-See the [Using Results](results.md) section for more details on results.
+See the [Using Results](../results/overview.md) section for more details on results.
 
 
 ## Saving analysis project

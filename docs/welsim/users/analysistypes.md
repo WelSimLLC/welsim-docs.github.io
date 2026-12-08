@@ -27,7 +27,7 @@ The following lists the general and specifics steps in conducting static structu
 
 9. **Solving**: Output window continuously updates messages from the solvers and provides information on the numerical steps in solving the given problem. The convergence data is also explicitly shown in the Output window. See [Solving](steps.md#solving) for details.
 
-10. **Evaluating results**: For a static structural analysis, the applicable results are Deformations, Stresses, Strains, Rotations, Reaction Forces, and Reaction Moments. The Tabular Data and Chart windows display the maximum and minimum result values along the time/set number. See [Evaluating Results](results.md) for details.
+10. **Evaluating results**: For a static structural analysis, the applicable results are Deformations, Stresses, Strains, Rotations, Reaction Forces, and Reaction Moments. The Tabular Data and Chart windows display the maximum and minimum result values along the time/set number. See [Evaluating Results](../results/result_structural.md) for details.
 
 
 ## Transient structural analysis
@@ -59,7 +59,7 @@ The following lists the general and specifics steps in conducting transient stru
 
 10. **Solving**: Output window continuously updates messages from the solvers and provides information on the numerical steps in solving the given problem. The convergence data is also explicitly shown in the Output window. See [Solving](steps.md#solving) for details.
 
-11. **Evaluating results**: For the transient structural analysis, the applicable results are: Deformations, Stresses, Strains, Rotations, Reaction Forces, Reaction Moments, Velocity, and Acceleration. The Tabular Data and Chart windows display the maximum and minimum result values along the time/set number. See [Evaluating Results](results.md) for details.
+11. **Evaluating results**: For the transient structural analysis, the applicable results are: Deformations, Stresses, Strains, Rotations, Reaction Forces, Reaction Moments, Velocity, and Acceleration. The Tabular Data and Chart windows display the maximum and minimum result values along the time/set number. See [Evaluating Results](../results/result_structural.md) for details.
 
 ![finite_element_analysis_welsim_structural_tran_prop](../../img/3_guide/ch3_guide_structural_tran_prop.png "Time Integration property of FEM Project object provides implicit and explicit options.")
 
@@ -89,7 +89,7 @@ The following lists the general and specifics steps in conducting modal structur
 
 9. **Solving**: Output window continuously updates messages from the solvers and provides information on the numerical steps in solving the given problem. The convergence data is also explicitly shown in the Output window. See [Solving](steps.md#solving) for details.
 
-10. **Evaluating results**: For the modal structural analysis, the applicable results are **Deformations**, and Frequencies. Note that deformation results here are just relative quantities intended to show the shape modes. The **Tabular Data** and **Chart** windows display the frequencies and related mode numbers. See [Evaluating Results](results.md) for details.
+10. **Evaluating results**: For the modal structural analysis, the applicable results are **Deformations**, and Frequencies. Note that deformation results here are just relative quantities intended to show the shape modes. The **Tabular Data** and **Chart** windows display the frequencies and related mode numbers. See [Evaluating Results](../results/result_structural.md) for details.
 
 ![finite_element_analysis_welsim_modal_study_ana_prop](../../img/3_guide/ch3_guide_modal_study_ana_prop.png "The Properties View of Study Settings object in the Modal analysis.")
 
@@ -122,7 +122,7 @@ The following lists the general and specifics steps in conducting static structu
 
 9. **Solving**: Output window continuously updates messages from the solvers and provides information on the numerical steps in solving the given problem. The convergence data is also explicitly shown in the Output window. See [Solving](steps.md#solving) for details.
 
-10. **Evaluating results**: In steady-state thermal analysis, the applicable results are Temperature. The Tabular Data and Chart windows display the maximum and minimum result values along the time/set number. See [Evaluating Results](results.md) for details.
+10. **Evaluating results**: In steady-state thermal analysis, the applicable results are Temperature. The Tabular Data and Chart windows display the maximum and minimum result values along the time/set number. See [Evaluating Results](../results/result_thermal.md) for details.
 
 
 
@@ -152,7 +152,7 @@ The following lists the general and specifics steps in conducting transient ther
 
 10. **Solving**: Output window continuously updates messages from the solvers and provides information on the numerical steps in solving the given problem. The convergence data is also explicitly shown in the Output window. See [Solving](steps.md#solving) for details.
 
-11. **Evaluating results**: In the transient thermal analysis, the applicable results are Temperature. The **Tabular Data** and **Chart** windows display the maximum and minimum result values along the time/set number. See [Evaluating Results](results.md) for details.
+11. **Evaluating results**: In the transient thermal analysis, the applicable results are Temperature. The **Tabular Data** and **Chart** windows display the maximum and minimum result values along the time/set number. See [Evaluating Results](../results/result_thermal.md) for details.
 
 
 ## ElectroStatic Analysis
@@ -179,7 +179,7 @@ The following lists the general and specifics steps in conducting electrostatic 
 
 8. **Solving**: Output window continuously updates messages from the solvers and provides information on the numerical steps in solving the given problem. The convergence data is also explicitly shown in the Output window. See [Solving](steps.md#solving) for details.
 
-9. **Evaluating results**: In the electrostatic analysis, the applicable results are Voltage, Electric Field, Electric Displacement, and Energy Density. The Tabular Data and Chart windows display the maximum and minimum result values along the time/set number. See [Evaluating Results](results.md) for details.
+9. **Evaluating results**: In the electrostatic analysis, the applicable results are Voltage, Electric Field, Electric Displacement, and Energy Density. The Tabular Data and Chart windows display the maximum and minimum result values along the time/set number. See [Evaluating Results](../results/result_electromagnetic.md) for details.
 
 
 
@@ -207,7 +207,7 @@ The following lists the general and specifics steps in conducting magnetostatic 
 
 8. **Solving**: Output window continuously updates messages from the solvers and provides information on the numerical steps in solving the given problem. The convergence data is also explicitly shown in the Output window. See [Solving](steps.md#solving) for details.
 
-9. **Evaluating results**: In the magnetostatic analysis, the applicable results are Magnetic Potential, Magnetic Field, Magnetic Induction Field, and Energy Density. The Tabular Data and Chart windows display the maximum and minimum result values along the time/set number. See [Evaluating Results](results.md) for details.
+9. **Evaluating results**: In the magnetostatic analysis, the applicable results are Magnetic Potential, Magnetic Field, Magnetic Induction Field, and Energy Density. The Tabular Data and Chart windows display the maximum and minimum result values along the time/set number. See [Evaluating Results](../results/result_electromagnetic.md) for details.
 
 ![finite_element_analysis_welsim_mat_ui_lib](../../img/3_guide/ch3_guide_mat_ui_lib.png "The User Interface of material properties editor.")
 
