@@ -161,6 +161,26 @@
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>
+         <loc>http://docs.welsim.com/welsim/bcs/bcs_electromagnetics/</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+         <loc>http://docs.welsim.com/welsim/bcs/bcs_fluid/</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+         <loc>http://docs.welsim.com/welsim/bcs/bcs_structural/</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+         <loc>http://docs.welsim.com/welsim/bcs/bcs_thermal/</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+         <loc>http://docs.welsim.com/welsim/bcs/overview/</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
          <loc>http://docs.welsim.com/welsim/get_started/quick_start/</loc>
          <lastmod>2026-12-09</lastmod>
     </url>
@@ -346,10 +366,6 @@
     </url>
     <url>
          <loc>http://docs.welsim.com/welsim/users/analysistypes/</loc>
-         <lastmod>2026-12-09</lastmod>
-    </url>
-    <url>
-         <loc>http://docs.welsim.com/welsim/users/bcs/</loc>
          <lastmod>2026-12-09</lastmod>
     </url>
     <url>
