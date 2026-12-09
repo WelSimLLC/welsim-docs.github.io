@@ -193,6 +193,7 @@ nav:
         - SU2: welsim/solvers/su2.md
       - External solvers: welsim/external_solvers.md
       - Scripting and automation: welsim/scripting.md
+      - Plugins: welsim/plugins.md
       - Objects reference: welsim/users/objects.md
 
   # - Meshing user's guide: 
