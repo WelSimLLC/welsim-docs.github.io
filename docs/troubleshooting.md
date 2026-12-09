@@ -22,7 +22,7 @@ The result contour fails to display because of mismatched mesh. The error messag
 * **Solution**: This could be a software defect, so please send the model to [info@welsim.com](mailto:info@welsim.com) for investigation.
 
 
-### Issue 3: Excessive solving time for explicit transient structural analysis
+## Issue 3: Excessive solving time for explicit transient structural analysis
 When using OpenRadioss as the solver for transient structural problems, the solving time can be significantly longer than expected.
 
 * **Cause**: When the material density is too small, it can lead to very small time steps, which in turn causes the solving time to be excessively long.

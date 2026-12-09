@@ -1,24 +1,6 @@
 # WELSIM release notes
 This release notes are specific to WELSIM and arranged by the version and features.
 
-## Upgrading
-To upgrade WELSIM to the latest version, download the installer from our [official website <i class="fa fa-external-link"></i>](https://welsim.com/download).
-<br/>
-<br/>
-​
-
-Since 2022R2(version 2.1), WelSim provides a version checker in the application, users can click **Help** -> **Check for Updates** on the menu and know if a new version is available. Since 2026R3 (3.4), the same dialog can also download the new installer and start the upgrade inside the application. 
-
-![finite_element_analysis_welsim_check_updates](../img/19/finite_element_analysis_welsim_check_updates2.png "Check updates.")
-
-<br/>
-
-To inspect the currently installed version, open the **About** dialog in WELSIM application.
-
-![finite_element_analysis_welsim_about](../img/19/finite_element_analysis_welsim_about.png "About dialog of WELSIM.")
-
-
-
 ## Changelog
 
 ### 2026R3 (3.4) <small>Nov. at 2026</small>
