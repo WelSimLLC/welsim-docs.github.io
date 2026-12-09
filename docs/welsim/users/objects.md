@@ -66,9 +66,9 @@ Body condition type objects enable you to impose the body condition onto the geo
 ### Application objects
 The body conditions available in a project depend on the **Physics Type** property of the [FEM Project](#fem-project) object:
 
-* **Structural**: [Body Force](bcs.md#body-force), [Earth Gravity](bcs.md#earth-gravity), [Rotational Velocity](bcs.md#rotational-velocity), [Adaptive Mesh Region](#adaptive-mesh-region).
-* **Thermal**: [Internal Heat Generation](bcs.md#internal-heat-generation).
-* **Electromagnetic**: [Point Charge](bcs.md#point-charge), [Charge Density](bcs.md#charge-density), [Polarization](bcs.md#polarization) (offered for electrostatic, eigenmode, and driven studies), and [Current Pulse](bcs.md#current-pulse) (offered for transient full-wave studies).
+* **Structural**: [Body Force](../bcs/bcs_structural.md#body-force), [Earth Gravity](../bcs/bcs_structural.md#earth-gravity), [Rotational Velocity](../bcs/bcs_structural.md#rotational-velocity), [Adaptive Mesh Region](#adaptive-mesh-region).
+* **Thermal**: [Internal Heat Generation](../bcs/bcs_thermal.md#internal-heat-generation).
+* **Electromagnetic**: [Point Charge](../bcs/bcs_electromagnetics.md#point-charge), [Charge Density](../bcs/bcs_electromagnetics.md#charge-density), [Polarization](../bcs/bcs_electromagnetics.md#polarization) (offered for electrostatic, eigenmode, and driven studies), and [Current Pulse](../bcs/bcs_electromagnetics.md#current-pulse) (offered for transient full-wave studies).
 
 ### Tree dependencies
 
@@ -86,7 +86,7 @@ You can use any of the following methods to insert body conditions:
     The electromagnetic body-load commands **Point Charge**, **Charge Density**, and **Polarization** are not on the menu bar or toolbar; add them with **Impose conditions ...** in the study context menu for electrostatic, eigenmode, and driven studies.
 
 ### Object properties
-The properties may vary for different body conditions. See the [Setting Up Boundary Conditions](bcs.md) section for more information about body conditions.
+The properties may vary for different body conditions. See the [Setting Up Boundary Conditions](../bcs/overview.md) section for more information about body conditions.
 
 ## Body Velocity
 Body Velocity (molecular-dynamics module) imposes a velocity on selected bodies, optionally ramped.
@@ -145,12 +145,12 @@ Boundary condition type objects enable you to impose the boundary condition onto
 ### Application objects
 The boundary conditions available in a project depend on the **Physics Type** property of the [FEM Project](#fem-project) object:
 
-* **Structural**: [Displacement](bcs.md#displacement), [Fixed Support](bcs.md#fixed-support), [Force](bcs.md#force), [Pressure](bcs.md#pressure), [Nodal Force](bcs.md#nodal-force), [Spring](bcs.md#spring), [Remote Displacement](bcs.md#remote-displacement), and, for transient analyses, [Velocity](bcs.md#velocity) and [Acceleration](bcs.md#acceleration).
-* **Thermal**: [Temperature](bcs.md#temperature), [Heat Flux](bcs.md#heat-flux), [Convection](bcs.md#heat-convection), [Radiation](bcs.md#heat-radiation), [Heat Flow](bcs.md#heat-flow), [Perfectly Insulated](bcs.md#perfectly-insulated).
-* **Electromagnetic**: [Ground](bcs.md#ground), [Voltage](bcs.md#voltage), [Zero Charge](bcs.md#zero-charge), [Absorbing](bcs.md#absorbing), [Conductivity](bcs.md#conductivity), [Impedance](bcs.md#impedance), [Perfect Electric Conductor](bcs.md#pec), [Perfect Magnetic Conductor](bcs.md#pmc), [Surface Current](bcs.md#surface-current), [Insulating](bcs.md#insulating), [Magnetic Flux Density](bcs.md#magnetic-flux-density), [Lumped Port](#lumped-port), [Wave Port](#wave-port). The set offered in the context menu is further filtered by the analysis type; for example, Voltage, Impedance, and Conductivity appear for electrostatic, eigenmode, and driven studies, while Surface Current, Insulating, and Magnetic Flux Density appear for magnetostatic studies.
-* **Fluids**: [Euler Wall](bcs.md#euler-wall), [Farfield](bcs.md#farfield), [Inlet](bcs.md#inlet), [Outlet](bcs.md#outlet), [Free Stream Field](bcs.md#free-stream-field).
+* **Structural**: [Displacement](../bcs/bcs_structural.md#displacement), [Fixed Support](../bcs/bcs_structural.md#fixed-support), [Force](../bcs/bcs_structural.md#force), [Pressure](../bcs/bcs_structural.md#pressure), [Nodal Force](../bcs/bcs_structural.md#nodal-force), [Spring](../bcs/bcs_structural.md#spring), [Remote Displacement](../bcs/bcs_structural.md#remote-displacement), and, for transient analyses, [Velocity](../bcs/bcs_structural.md#velocity) and [Acceleration](../bcs/bcs_structural.md#acceleration).
+* **Thermal**: [Temperature](../bcs/bcs_thermal.md#temperature), [Heat Flux](../bcs/bcs_thermal.md#heat-flux), [Convection](../bcs/bcs_thermal.md#heat-convection), [Radiation](../bcs/bcs_thermal.md#heat-radiation), [Heat Flow](../bcs/bcs_thermal.md#heat-flow), [Perfectly Insulated](../bcs/bcs_thermal.md#perfectly-insulated).
+* **Electromagnetic**: [Ground](../bcs/bcs_electromagnetics.md#ground), [Voltage](../bcs/bcs_electromagnetics.md#voltage), [Zero Charge](../bcs/bcs_electromagnetics.md#zero-charge), [Absorbing](../bcs/bcs_electromagnetics.md#absorbing), [Conductivity](../bcs/bcs_electromagnetics.md#conductivity), [Impedance](../bcs/bcs_electromagnetics.md#impedance), [Perfect Electric Conductor](../bcs/bcs_electromagnetics.md#pec), [Perfect Magnetic Conductor](../bcs/bcs_electromagnetics.md#pmc), [Surface Current](../bcs/bcs_electromagnetics.md#surface-current), [Insulating](../bcs/bcs_electromagnetics.md#insulating), [Magnetic Flux Density](../bcs/bcs_electromagnetics.md#magnetic-flux-density), [Lumped Port](#lumped-port), [Wave Port](#wave-port). The set offered in the context menu is further filtered by the analysis type; for example, Voltage, Impedance, and Conductivity appear for electrostatic, eigenmode, and driven studies, while Surface Current, Insulating, and Magnetic Flux Density appear for magnetostatic studies.
+* **Fluids**: [Euler Wall](../bcs/bcs_fluid.md#euler-wall), [Farfield](../bcs/bcs_fluid.md#farfield), [Inlet](../bcs/bcs_fluid.md#inlet), [Outlet](../bcs/bcs_fluid.md#outlet), [Free Stream Field](../bcs/bcs_fluid.md#free-stream-field).
 
-Initial conditions: [Initial Temperature](bcs.md#initial-temperature), [Initial Velocity](bcs.md#initial-velocity), [Initial Acceleration](bcs.md#initial-acceleration), [Initial Pressure](bcs.md#initial-pressure).
+Initial conditions: [Initial Temperature](../bcs/bcs_thermal.md#initial-temperature), [Initial Velocity](../bcs/bcs_fluid.md#initial-velocity), [Initial Acceleration](../bcs/bcs_fluid.md#initial-acceleration), [Initial Pressure](../bcs/bcs_fluid.md#initial-pressure).
 
 ### Tree dependencies
 
@@ -168,7 +168,7 @@ You can use any of the following methods to insert a boundary condition:
     The Fixed Support object is listed as **Constraint** on the menu and toolbar. Velocity and Acceleration appear only for transient structural analyses, and the fluid initial conditions appear only when the analysis type makes them applicable.
 
 ### Object properties
-The properties may vary for different boundary conditions. See the [Setting up Boundary Conditions](bcs.md) section for more information about boundary conditions. Per-object property detail for electromagnetic ports lives in the [Lumped Port](#lumped-port) and [Wave Port](#wave-port) sections of this page.
+The properties may vary for different boundary conditions. See the [Setting up Boundary Conditions](../bcs/overview.md) section for more information about boundary conditions. Per-object property detail for electromagnetic ports lives in the [Lumped Port](#lumped-port) and [Wave Port](#wave-port) sections of this page.
 
 ## Box
 The Box object defines a shape that is generated by the built-in modeler. An example of Box object and properties are illustrated in Figure below.
@@ -1217,7 +1217,7 @@ A study object, a member of class **Fem::FemStudy**, collects the solution setti
 ### Tree dependencies
 
 * Valid Parent Tree Object: [FEM project](#fem-project)
-* Valid Child Tree Objects: [Study Settings](#study-settings), [Boundary conditions](#boundary-conditions) (see [types of boundary conditions](bcs.md#types-of-boundary-conditions)), [Body conditions](#body-conditions) (see [types of body conditions](bcs.md#types-of-body-conditions)), [Initial temperature](bcs.md#initial-temperature), and Additional Solver objects
+* Valid Child Tree Objects: [Study Settings](#study-settings), [Boundary conditions](#boundary-conditions) (see [types of boundary conditions](../bcs/overview.md#types-of-boundary-conditions)), [Body conditions](#body-conditions) (see [types of body conditions](../bcs/overview.md#types-of-body-conditions)), [Initial temperature](../bcs/bcs_thermal.md#initial-temperature), and Additional Solver objects
 
 ### Insertion options
 

@@ -23,7 +23,7 @@ The following lists the general and specifics steps in conducting static structu
 
 7. **Configuring study settings**: You usually do not need to change these settings for simple linear analyses. For the complex analyses such as nonlinear models, the analysis controls you can tune: Step Controls in Study object, Substep Controls and Nonlinear Controls in Study Settings object. See [Configuring Study Settings](study.md) for details.
 
-8. **Setting up boundary conditions**: For a static structural analysis, the applicable boundary conditions are Fixed Supported, Fixed Rotation, Displacement, Force, and Pressure. The following body conditions are supported: Body Force, Acceleration, Earth Gravity, and Rotational Velocity. See [Setting up Boundary Conditions](bcs.md) for details.
+8. **Setting up boundary conditions**: For a static structural analysis, the applicable boundary conditions are Fixed Support, Displacement, Force, and Pressure. The following body conditions are supported: Body Force, Acceleration, Earth Gravity, and Rotational Velocity. See [Setting up Boundary Conditions](../bcs/overview.md) for details.
 
 9. **Solving**: Output window continuously updates messages from the solvers and provides information on the numerical steps in solving the given problem. The convergence data is also explicitly shown in the Output window. See [Solving](steps.md#solving) for details.
 
@@ -54,7 +54,7 @@ The following lists the general and specifics steps in conducting transient stru
 
 8. **Defining initial conditions**: Optional. In the transient structural analysis, you can define the initial status of boundary and body conditions. The Initial Status property provides two options: None and Equal to Step 1. The default option None set the initial value to zero, the option Equal to Step 1 set the initial value to that of step 1. See [Defining Initial Conditions](steps.md#defining-initial-conditions) for details.
 
-9. **Setting up boundary conditions**: For the transient structural analysis, the applicable boundary conditions are Fixed Supported, Fixed Rotation, Displacement, Force, Pressure, Velocity, and Acceleration. The following body conditions are supported: Body Force, Acceleration, Earth Gravity, and Rotational Velocity. See [Setting up Boundary Conditions](bcs.md) for details.
+9. **Setting up boundary conditions**: For the transient structural analysis, the applicable boundary conditions are Fixed Support, Displacement, Force, Pressure, Velocity, and Acceleration. The following body conditions are supported: Body Force, Acceleration, Earth Gravity, and Rotational Velocity. See [Setting up Boundary Conditions](../bcs/overview.md) for details.
 
 
 10. **Solving**: Output window continuously updates messages from the solvers and provides information on the numerical steps in solving the given problem. The convergence data is also explicitly shown in the Output window. See [Solving](steps.md#solving) for details.
@@ -85,7 +85,7 @@ The following lists the general and specifics steps in conducting modal structur
 
 7. **Configuring study settings**: You typically do not need to change these settings for simple modal analyses. The default number of modes is 6, increasing this value yields to calculate more natural frequency modes, while it requires more computational resources. See [Configuring Study Settings](study.md) for details.
 
-8. **Setting up boundary conditions**: For the modal structural analysis, the applicable boundary conditions are **Fixed Supported**, **Fixed Rotation**, zero **Displacement**. The following body conditions are supported: **Body Force**, **Acceleration**, **Earth Gravity**, and **Rotational Velocity**. Note that only constraint-type boundaries are applicable in modal analysis. See [Setting up Boundary Conditions](bcs.md) for details.
+8. **Setting up boundary conditions**: For the modal structural analysis, the applicable boundary conditions are **Fixed Support** and zero **Displacement**. The following body conditions are supported: **Body Force**, **Acceleration**, **Earth Gravity**, and **Rotational Velocity**. Note that only constraint-type boundaries are applicable in modal analysis. See [Setting up Boundary Conditions](../bcs/overview.md) for details.
 
 9. **Solving**: Output window continuously updates messages from the solvers and provides information on the numerical steps in solving the given problem. The convergence data is also explicitly shown in the Output window. See [Solving](steps.md#solving) for details.
 
@@ -118,7 +118,7 @@ The following lists the general and specifics steps in conducting static structu
 
 7. **Configuring study settings**: You usually do not need to change these settings for simple linear analyses. For the complex analysis such as nonlinear models, the analysis controls you can tune are Step Controls in Study object, Substep Controls and Nonlinear Controls in Study Settings object. See [Configuring Study Settings](study.md) for details.
 
-8. **Setting up boundary conditions**: In the steady-state thermal analysis, the applicable boundary conditions are: Temperature, Heat Flux, Convection, and Radiation. See [Setting up Boundary Conditions](bcs.md) for details.
+8. **Setting up boundary conditions**: In the steady-state thermal analysis, the applicable boundary conditions are: Temperature, Heat Flux, Convection, and Radiation. See [Setting up Boundary Conditions](../bcs/overview.md) for details.
 
 9. **Solving**: Output window continuously updates messages from the solvers and provides information on the numerical steps in solving the given problem. The convergence data is also explicitly shown in the Output window. See [Solving](steps.md#solving) for details.
 
@@ -146,7 +146,7 @@ The following lists the general and specifics steps in conducting transient ther
 
 7. **Configuring study settings**: You usually do not need to change these settings for simple linear analyses. For the complex analysis such as nonlinear models, the analysis controls you can tune are Step Controls in Study object, Substep Controls and Nonlinear Controls in Study Settings object. See [Configuring Study Settings](study.md) for details.
 
-8. **Setting up boundary conditions**: In the transient thermal analysis, the applicable boundary conditions are: Temperature, Heat Flux, Convection, and Radiation. See [Setting up Boundary Conditions](bcs.md) for details.
+8. **Setting up boundary conditions**: In the transient thermal analysis, the applicable boundary conditions are: Temperature, Heat Flux, Convection, and Radiation. See [Setting up Boundary Conditions](../bcs/overview.md) for details.
 
 9. **Defining initial conditions**: You can define the global initial temperature condition for the analysis. In the transient thermal analysis, you can define the initial status of boundary and body conditions. The Initial Status property provides two options: None and Equal to Step 1. The default option None set the initial value to zero, the option Equal to Step 1 set the initial value to that of step 1. See [Defining Initial Conditions](steps.md#defining-initial-conditions) for details.
 
@@ -175,7 +175,7 @@ The following lists the general and specifics steps in conducting electrostatic 
 
 6. **Configuring study settings**: You usually do not need to change these settings for simple linear analyses. For the complex analysis such as nonlinear models, the analysis controls you can tune are Step Controls in Study object, Substep Controls and Nonlinear Controls in Study Settings object. See [Configuring Study Settings](study.md) for details.
 
-7. **Setting up boundary conditions**: In the electrostatic analysis, the applicable boundary conditions are Ground, Voltage, Symmetry, Zero Charge, Surface Charge Density, and Electric Displacement. See [Setting up Boundary Conditions](bcs.md) for details.
+7. **Setting up boundary conditions**: In the electrostatic analysis, the applicable boundary conditions are Ground, Voltage, Zero Charge, and Surface Charge Density. See [Setting up Boundary Conditions](../bcs/overview.md) for details.
 
 8. **Solving**: Output window continuously updates messages from the solvers and provides information on the numerical steps in solving the given problem. The convergence data is also explicitly shown in the Output window. See [Solving](steps.md#solving) for details.
 
@@ -203,7 +203,7 @@ The following lists the general and specifics steps in conducting magnetostatic 
 
 6. **Configuring study settings**: You usually do not need to change these settings for simple linear analyses. For the complex analysis such as nonlinear models, the analysis controls you can tune are Step Controls in Study object, Substep Controls and Nonlinear Controls in Study Settings object. See [Configuring Study Settings](study.md) for details.
 
-7. **Setting up boundary conditions**: In the magnetostatic analysis, the applicable boundary conditions are Insulating, Symmetry, Magnetic Potential, and Magnetic Flux Density. See [Setting up Boundary Conditions](bcs.md) for details.
+7. **Setting up boundary conditions**: In the magnetostatic analysis, the applicable boundary conditions are Insulating and Magnetic Flux Density. See [Setting up Boundary Conditions](../bcs/overview.md) for details.
 
 8. **Solving**: Output window continuously updates messages from the solvers and provides information on the numerical steps in solving the given problem. The convergence data is also explicitly shown in the Output window. See [Solving](steps.md#solving) for details.
 

@@ -169,7 +169,12 @@ nav:
       - Specifying geometry: welsim/users/geometry.md
       - Setting connections: welsim/users/connections.md
       - Configuring study settings: welsim/users/study.md
-      - Setting up boundary conditions: welsim/users/bcs.md
+      - Setting up boundary conditions:
+        - Overview: welsim/bcs/overview.md
+        - Structural boundary conditions: welsim/bcs/bcs_structural.md
+        - Thermal boundary conditions: welsim/bcs/bcs_thermal.md
+        - Electromagnetic boundary conditions: welsim/bcs/bcs_electromagnetics.md
+        - Fluid boundary conditions: welsim/bcs/bcs_fluid.md
       - Using results:
         - Overview: welsim/results/overview.md
         - Structural results: welsim/results/result_structural.md
