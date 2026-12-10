@@ -7,7 +7,7 @@ WELSIM integrates CalculiX in two ways:
 - **As a study solver.** Select **CalculiX** in the study settings and solve — WELSIM generates the deck, starts the solver, and imports the results back into the result tree, like any built-in study.
 - **By script export.** **Tools → Export CalculiX script** writes `calculix_welsim.inp` (plus the mesh) into the study folder, ready to run by hand or on [WELSIM Cloud](https://cloud.welsim.com). Both paths use the same case writer, so the exported deck is exactly what a study run would generate.
 
-For a survey of all open-source solvers supported by WELSIM, see [External solvers](../external_solvers.md).
+For a survey of all open-source solvers supported by WELSIM, see [External solvers](external_solvers.md).
 
 ## Getting CalculiX
 
@@ -120,6 +120,15 @@ After the run, WELSIM reads `calculix_welsim.frd` into the result tree, and the 
 | Thermal | Temperature |
 
 Multi-step and transient runs store one result set per saved increment; a result row evaluates any set by its set number and the animation control steps through the sets like for a built-in study.
+
+## Units
+
+*CalculiX* takes no fixed unit system either: it works with whatever set you keep
+consistent. WELSIM writes the material and boundary values in the unit system selected
+under *Preferences* -> *Units*, the same system the exported coordinates follow. A
+millimetre model with millimetre-based material values is coherent; mixing the two is the
+usual source of wrong answers.
+
 
 ## Limitations
 

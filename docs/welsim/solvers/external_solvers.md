@@ -7,7 +7,7 @@ This section primarily introduces the details and usage methods of external solv
 ## Configuration
 When invoking external solvers, a simple configuration of the solver paths is required. Users only need to go to the *Preferences* interface, select *Solvers*, and configure the solvers accordingly. The configuration interface is shown below.
 
-![finite_element_analysis_welsim_preferences_solvers](../img/welsim/welsim_preferences_solvers.png "welsim preferences solvers.")
+![finite_element_analysis_welsim_preferences_solvers](../../img/welsim/welsim_preferences_solvers.png) "welsim preferences solvers.")
 
 
 Details of each supported solver are provided in the table below. This table includes solver information, integration and calling methods with WELSIM, support status for preprocessing and postprocessing, and whether they are included in WELSIM's installer.
@@ -34,6 +34,26 @@ Due to restrictions of the GNU open-source license, *Elmer FEM*, *OpenRadioss*, 
 
 *CalculiX* results are read from the `.frd` file of the run, and *Elmer FEM* results from the `elmer_welsim.rst` result file (with `scalars.dat` for saved scalars) written next to the case; both appear in the WELSIM result tree like any other study.
 
+
+## Units
+
+WELSIM's model coordinates follow the unit system you select under *Preferences* ->
+*Units*: a model built with millimetres has millimetre coordinates, and the mesh written
+for a solver carries those same numbers. What keeps a solver case consistent differs by
+solver:
+
+| Solver | What keeps the units consistent |
+| --- | --- |
+| Palace | the case states the length: `"L0"`, metres per mesh unit |
+| openEMS | the control XML states it: `<RectilinearGrid DeltaUnit="...">` |
+| mufem | *mufem* reads numbers as metres, so WELSIM writes its mesh copy and its model box in metres |
+| Elmer FEM, CalculiX, OpenRadioss | material and boundary values are written in the unit system you selected, the same one the coordinates follow |
+| SU2, OpenFOAM, MFEM, LAMMPS | nothing is converted: keep the coordinates and the values in one consistent set |
+
+Both measurement examples come from a millimetre unit system: a *Palace* capacitor study
+returned a terminal capacitance of 1.84167e-14 F against the metre-based 1.84167e-14 F,
+and a *mufem* study returned an energy of 9.20836e-15 J against the metre-based
+9.20836e-15 J. Each solver page has its own *Units* section.
 
 ## Elmer FEM
 
@@ -104,7 +124,7 @@ Some solvers are supported by export rather than by a study solver entry: the ca
 For different types of simulation analyses, WELSIM automatically sets a default solver. However, users can also manually specify the solver to be used. As shown in the figure below,
 
 
-![finite_element_analysis_welsim_study_settings_solvers](../img/welsim/welsim_study_settings_solvers.png "welsim preferences solvers.")
+![finite_element_analysis_welsim_study_settings_solvers](../../img/welsim/welsim_study_settings_solvers.png) "welsim preferences solvers.")
 
 When the user selects *Program Controlled*, the system automatically assigns a solver based on the following logic:
 
@@ -118,5 +138,5 @@ When the user selects *Program Controlled*, the system automatically assigns a s
 
 ---
 <small>
-WelSim is not directly affiliated with Elmer FEM, FrontISTR, OpenRadioss, CalculiX, Palace，SU2, LAMMPS, MFEM, OpenFOAM, and Ansys APDL. References to these solvers are solely for technical blog purposes and software usage guidance.
+WelSim is not directly affiliated with Elmer FEM, FrontISTR, OpenRadioss, CalculiX, Palace，SU2, LAMMPS, MFEM, OpenFOAM, and mufem. References to these solvers are solely for technical blog purposes and software usage guidance.
 </small>

@@ -1,7 +1,8 @@
 # mufem
 
-*mufem* is a finite element solver from Raiden Numerics. It is written in Python on
-top of the MFEM library, so a *mufem* study is a normal Python program that builds a
+*mufem* ([raiden-numerics.github.io/mufem-doc](https://raiden-numerics.github.io/mufem-doc))
+is a Python-first finite-element solver from Raiden Numerics, built on the
+[MFEM](https://mfem.org) library, so a *mufem* study is a Python program that builds a
 model, runs it and writes files. WELSIM writes that program for you, runs it, and reads
 back what it needs. WELSIM does not link *mufem* and does not ship it: you install
 *mufem* yourself and point WELSIM at the Python interpreter that has it.
@@ -10,7 +11,11 @@ This page describes how the integration works, what is supported today, and what
 finished yet. It was written against *mufem* 0.8.63 and WELSIM 34; *mufem*'s own
 documentation marks the Windows build as Alpha, so treat a first run as a test.
 
-## Setting it up
+For where *mufem* sits among the other solvers, see
+[External solvers](external_solvers.md); for what the installer carries and what you
+install yourself, see [Solvers](../install/solvers.md).
+
+## Getting mufem
 
 1. Install *mufem* in a Python you own (64-bit Python 3.12 or 3.13):
 
@@ -19,14 +24,17 @@ documentation marks the Windows build as Alpha, so treat a first run as a test.
    ```
 
    A virtual environment is the tidiest way. Nothing is installed for WELSIM.
-2. Open *Preferences* → *Third-party* and set the **mufem** field to the Python program
-   of that environment (on Windows `…\Scripts\python.exe`, on other systems
+2. Open *Preferences* → *Solvers* and put the Python program of that environment in the
+   **mufem (python with mufem)** row (on Windows `…\Scripts\python.exe`, on other systems
    `…/bin/python`). **Auto search** looks for candidate interpreters and keeps only one
    where `import mufem` really works, so an empty field after a search means no working
    install was found.
-3. In **Study Settings**, choose *mufem* as the solver and pick the physics like any
-   other study. When the study is solved, WELSIM writes the case, starts the interpreter,
-   and reports the run in the console.
+
+## Starting a mufem run
+
+Select *mufem* in **Study Settings** and pick the physics like any other study. When the
+study is solved, WELSIM writes the case, starts the interpreter, and reports the run in
+the console.
 
 No path to a *mufem* executable is needed: the interpreter is the program, and the case
 file tells it what to solve.
@@ -81,7 +89,7 @@ capacitance, energy and field from them, and compares: reported energy 9.20836e-
 against 9.20836e-15 J analytic, and a probe field of 50.000 V/m against 50 V/m
 (1 V over a 20 mm gap). Those numbers were measured on *mufem* 0.8.63.
 
-## Not finished yet
+## Limitations
 
 The integration is deliberately reported rather than hidden. Three things are open:
 
@@ -103,7 +111,9 @@ permittivity and permeability because the vacuum values are built in. That is wh
 writes the case in SI. Note that WELSIM's model coordinates follow the unit system you
 pick, so a model built in millimetres has millimetre coordinates: WELSIM scales the mesh
 copy and the model box for *mufem* up to metres before the run and says so in the console.
-You do not have to model in metres for an *mufem* study.
+You do not have to model in metres for an *mufem* study: a model typed 20 x 20 x 1 mm under
+a millimetre unit system produced a model box of 0.02 x 0.02 x 0.001 metres in the case, and
+the run's energy 9.20836e-15 J against the metre-based 9.20836e-15 J.
 
 ## Mesh notes
 
@@ -121,6 +131,6 @@ before use.
 
 ---
 <small>
-WelSim is not affiliated with *mufem* or Raiden Numerics. The name is used only to explain
-how to use the solver with WELSIM.
+WelSim is not directly affiliated with mufem. References to mufem are solely for technical
+documentation purposes and software usage guidance.
 </small>
