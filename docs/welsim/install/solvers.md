@@ -4,6 +4,11 @@ WELSIM supports multiple solvers, including *FrontISTR*, *Elmer FEM*, *OpenRadio
 
 For more relevant information, you can refer to the [external solvers](../external_solvers.md).
 
+*mufem* is configured differently from the other solvers: you install it into a Python of
+your own with `pip install mufem`, and give WELSIM that Python's path under
+*Preferences* → *Third-party*. It is not offered by **Tools -> Install third-party
+software...**. See [mufem](../mufem_solver.md).
+
 The installer also offers a **Scripting & AI (MCP)** component: the embedded Python runtime, the WELSIM engine with its `WsmCli` command-line host, and the MCP server used by AI agents. It is described in [Scripting and automation](../scripting.md).
 
 

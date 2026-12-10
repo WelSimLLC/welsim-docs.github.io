@@ -22,6 +22,12 @@ Details of each supported solver are provided in the table below. This table inc
 | Palace | https://awslabs.github.io/palace | File | Yes | Yes | Yes |
 | SU2 | https://su2code.github.io | File | Yes | Yes | Yes |
 | LAMMPS | https://lammps.org | File | Yes | Yes | No |
+| mufem | https://raiden-numerics.github.io/mufem-doc | Path | Yes | Partial | No |
+
+
+Post-processing is *Partial* for *mufem* today: the numbers reported by the run come back
+into the study, while the field files it writes are left for an external VTK viewer. This
+is described on the [mufem](mufem_solver.md) page.
 
 
 Due to restrictions of the GNU open-source license, *Elmer FEM*, *OpenRadioss*, *CalculiX*, and *LAMMPS* are not included in WELSIM's installer and require users to download them independently. You can configure these solvers through the Preferences in WELSIM. Alternatively, **Tools -> Install third-party software...** downloads and configures supported helper applications (external post-processing tools and some solvers) from within WELSIM automatically.
