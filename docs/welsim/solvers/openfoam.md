@@ -4,7 +4,7 @@
 
 WELSIM supports OpenFOAM **by case export**: **Tools → Export OpenFOAM script** writes a complete, native OpenFOAM case into the study folder, generated from your WELSIM geometry, mesh, fluid material and boundary conditions. WELSIM does not start OpenFOAM and does not read its results — the export is a hand-off to your own OpenFOAM installation (OpenFOAM ships nothing with the WELSIM installer).
 
-For a survey of all open-source solvers supported by WELSIM, see [External solvers](../external_solvers.md).
+For a survey of all open-source solvers supported by WELSIM, see [External solvers](external_solvers.md).
 
 ## Getting OpenFOAM
 
@@ -69,6 +69,13 @@ Visualize with `paraFoam` or open the case in ParaView as usual. Typical follow-
 ## Postprocessing
 
 There is **none in WELSIM**: no run integration, and no reader for OpenFOAM result fields. All post-processing happens in OpenFOAM/ParaView tooling against your copy of the case directory.
+
+## Units
+
+The exported *OpenFOAM* case carries the model units, and no length factor is declared:
+the physical values are written as entered. Keep coordinates and values in one consistent
+set -- a millimetre model needs millimetre-based values.
+
 
 ## Limitations
 

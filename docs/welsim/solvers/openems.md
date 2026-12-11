@@ -96,6 +96,20 @@ After the run WELSIM imports everything openEMS wrote into the case folder:
 
 For frequency-domain samples only the real part is imported (the imaginary slots exist but stay empty).
 
+## Units
+
+*openEMS* works in metres, and the mesh file carries the model units. The control XML
+declares the conversion instead:
+
+```
+<RectilinearGrid DeltaUnit="0.001" ...>
+```
+
+`DeltaUnit` is metres per mesh unit, taken from the length unit you selected, and the same
+factor is used for layer thicknesses and for the time-step estimate. A model built in
+millimetres therefore runs with the right physical sizes.
+
+
 ## Limitations
 
 * **Uniform Cartesian grid** — openEMS is a tensor-grid FDTD solver: resolution is controlled by the mesh sizing, and there is no conformal mesh-fitting; curved surfaces are staircased/snapped on the grid.

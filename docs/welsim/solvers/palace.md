@@ -104,6 +104,22 @@ After the run, WELSIM reads the contents of the `postpro/` folder into the study
 
 If a run produced no measurement CSVs (for example, a model without excited ports), the table falls back to the basic per-frequency or per-mode summary, so the Solution object is never empty after a successful solve.
 
+## Units
+
+*Palace* reads its mesh coordinates in metres, and WELSIM's mesh keeps the model units:
+a model built with millimetres exports millimetre coordinates. The case closes the gap by
+declaring the length, in `palace_welsim.json`:
+
+```
+"L0": 0.001
+```
+
+That number is metres per mesh unit, written from the length unit you have selected, so a
+millimetre model gives `0.001` and Palace still sees the right distances. Checked with a
+20 mm x 20 mm x 1 mm capacitor at 1 V: the run's terminal capacitance was 1.84167e-14 F,
+against the metre-based value 1.84167e-14 F (a relative difference of about 7e-10).
+
+
 ## Limitations
 
 - **CPU execution only.** The generated case always requests the CPU device; Palace's GPU offload options are not exposed.

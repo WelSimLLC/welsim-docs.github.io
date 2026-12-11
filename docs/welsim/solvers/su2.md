@@ -7,7 +7,7 @@ WELSIM integrates SU2 in two ways:
 - **As a study solver.** Select **SU2** in the study settings (it is the default solver for fluid studies) and solve — WELSIM writes the SU2 configuration and mesh, starts the solver, and imports the history and flow-field results back into the result tree.
 - **By script export.** **Tools → Export SU2 script** writes `su2_welsim.cfg` and `mesh_welsim.su2` into the study folder, ready to run by hand or on [WELSIM Cloud](https://cloud.welsim.com). Both paths use the same case writer, so the exported files are exactly what a study run generates.
 
-For a survey of all open-source solvers supported by WELSIM, see [External solvers](../external_solvers.md).
+For a survey of all open-source solvers supported by WELSIM, see [External solvers](external_solvers.md).
 
 ## Getting SU2
 
@@ -103,6 +103,14 @@ When the run finishes, WELSIM reads two kinds of SU2 output back into the study:
 
 - **Iteration history.** `history.csv` is parsed into the **Tabular Data** dock and the linked **Chart** view — residual and monitored-coefficient columns are plotted against iteration (or inner iteration for transient runs), exactly as for built-in solvers.
 - **Flow field.** The ParaView VTK volume output (`flow.vtu`; `surface_flow.vtu` for walls) is imported under the result tree. Every field SU2 saved — velocity, pressure, density, Mach number, temperature, turbulence quantities — is available as a result row: **Evaluate** draws the contour and reports min/max, and transient runs keep one result set per written increment for animation.
+
+## Units
+
+Nothing in the *SU2* case declares a length factor: the mesh carries the model units and
+the physical values are written as you entered them. Keep the two together. If you model
+in millimetres, use values that suit millimetres, or model in metres and let the unit
+system stay metre-based, which is what SU2's own examples assume.
+
 
 ## Limitations
 

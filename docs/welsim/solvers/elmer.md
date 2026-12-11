@@ -7,7 +7,7 @@ WELSIM integrates Elmer in two ways:
 - **As a study solver.** Select **Elmer FEM** in the study settings and solve — WELSIM writes the case, starts `ElmerSolver`, and imports the results back into the result tree, like any built-in study.
 - **By script export.** **Tools → Export Elmer script** writes `elmer_welsim.sif` plus the Elmer mesh into the study folder, ready to run by hand or on [WELSIM Cloud](https://cloud.welsim.com). Both paths use the same case writer, so the exported case is exactly what a study run would generate.
 
-For a survey of all open-source solvers supported by WELSIM, see [External solvers](../external_solvers.md).
+For a survey of all open-source solvers supported by WELSIM, see [External solvers](external_solvers.md).
 
 ## Getting Elmer
 
@@ -103,6 +103,15 @@ Elmer produces all the result variables its solver supports — the deck request
 Transient and multi-step studies store one result set per saved step; set 0 (the initial state, for which Elmer writes no file) is shown as an all-zero state so animations start from the undeformed model. Selecting the solution node shows the solution history — saved time plus min/max of each evaluated quantity — in the **Tabular Data** dock and the linked **Chart** view. When the study contains a **Save Scalars** equation, every column of `scalars.dat` (named by the sidecar file — e.g. a coil current or potential difference) becomes an extra table column and chart curve.
 
 The solver log is parsed alongside the result file, so the run history is reconstructed even for runs whose fields you mainly inspect in the VTU files. A run started outside WELSIM can also be read back: refresh the study after the external run finishes, and WELSIM picks up the result file from the study folder as long as the case's output settings were kept.
+
+## Units
+
+*Elmer FEM* asks for no fixed unit system: it works with any set you keep consistent.
+WELSIM writes the material and boundary values in the unit system you selected under
+*Preferences* -> *Units*, which is the same system the coordinates use, so a millimetre
+model gets millimetre-based values. Nothing is rescaled behind your back, and nothing has
+to be: keep one consistent set (length, mass, time, charge) and the run is coherent.
+
 
 ## Limitations
 

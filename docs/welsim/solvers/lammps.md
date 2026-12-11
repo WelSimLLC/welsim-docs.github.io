@@ -4,7 +4,7 @@
 
 WELSIM supports LAMMPS through a dedicated **Molecular Dynamics** project type: an MD workbench with its own objects (particle creation, potentials, ensembles, walls, initial conditions) that generates a complete LAMMPS input script, runs the solver, and reads the trajectory and thermodynamic history back. The same case writer also serves **Tools → Export LAMMPS script**, which writes `lammps_welsim.in` for running by hand or on [WELSIM Cloud](https://cloud.welsim.com).
 
-For a survey of all open-source solvers supported by WELSIM, see [External solvers](../external_solvers.md).
+For a survey of all open-source solvers supported by WELSIM, see [External solvers](external_solvers.md).
 
 ## Getting LAMMPS
 
@@ -83,6 +83,14 @@ WELSIM reads two outputs back after the run:
 
 - **Thermodynamic history.** The table LAMMPS writes to `log.lammps` (step, temperature, potential/kinetic/total energy, pressure, volume) becomes the solution history in the **Tabular Data** dock and the linked **Chart** view, with the columns recognized and mapped to physical quantities and units automatically.
 - **Trajectory.** The per-step dump file `welsim_dump.lmps` (written at the output frequency, one frame per step: atom id, type, position and velocity — plus the damage or rotational-energy column for peridynamic and granular styles) is imported as the **Atom Vector** result. WELSIM rebuilds the particle cloud from the frame positions, carries the atom type as a colorable field, and exposes each dump column as a result; stepping the set number (or pressing play) animates the trajectory.
+
+## Units
+
+The MD data file keeps the model units: WELSIM records the metres-per-unit factor of the
+model but does not rescale the coordinates with it, and the potential parameters and study
+settings are written as entered. A millimetre model therefore runs in millimetre-based
+units; keep the settings consistent with that.
+
 
 ## Limitations
 

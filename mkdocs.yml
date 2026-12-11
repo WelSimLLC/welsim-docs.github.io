@@ -183,15 +183,16 @@ nav:
         - Fluid results: welsim/results/result_fluid.md
         - Acoustic results: welsim/results/result_acoustic.md
       - Third-party solvers:
+        - External solvers: welsim/solvers/external_solvers.md
         - CalculiX: welsim/solvers/calculix.md
         - Elmer: welsim/solvers/elmer.md
         - LAMMPS: welsim/solvers/lammps.md
         - MFEM: welsim/solvers/mfem.md
+        - mufem: welsim/solvers/mufem_solver.md
         - openEMS: welsim/solvers/openems.md
         - OpenFOAM: welsim/solvers/openfoam.md
         - Palace: welsim/solvers/palace.md
         - SU2: welsim/solvers/su2.md
-      - External solvers: welsim/external_solvers.md
       - Scripting and automation: welsim/scripting.md
       - Plugins: welsim/plugins.md
       - Objects reference: welsim/users/objects.md
