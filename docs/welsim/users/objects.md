@@ -232,6 +232,74 @@ The Properties View for this object include the following:
 | Material | A drop-down field to assign the material. The available material candidates are defined in the [Material Project](#material-project) |
 | Source | A read-only field indicates the shape is generated internally |
 
+## Comment
+The Comment object attaches a rich-text note to another object of the project. The note is part of the project file, travels with it, and is meant to document model decisions (load assumptions, idealizations, open follow-up items) right where they apply.
+
+### Tree dependencies
+
+* Valid Parent Tree Object: any object of the project, except a [Comment](#comment) or [Commands](#commands) object (mount nodes do not host mount nodes).
+* Valid Child Tree Objects: None.
+
+### Insertion options
+You can use any of the following methods to insert a Comment:
+
+* Click the **Insert Comment** item from the Definition menu.
+* Right click on an object in the tree, and choose **Insert Comment** from the pop-up context menu.
+
+Both entries require an object selected in the tree, and are unavailable while a Comment or Commands node is selected. The inserted Comment becomes a child of the selected host object.
+
+### Editing comments
+While a Comment object is selected, the **Comments** dock opens as a tab of the Output view and shows the note in a rich-text editor: fonts, colors, lists, hyperlinks and images. Leaving the node writes the edits back to the object and hides the dock; the dock reappears whenever a Comment node is selected again.
+
+### Object properties
+The Properties View for this object include the following:
+
+| Property Name | Description |
+| ------------- | ----------- |
+| ID | A read-only field denotes the ID of this object |
+| Class Label | A read-only field denotes the class name |
+| Author | A rich-text field holding the note body, including embedded images. The field may stay blank; a blank note is valid and leaves the object state **Valid** |
+
+At most **9** comments can be attached to one object.
+
+## Commands
+The Commands object attaches a plain-text command script written for one of the supported third-party solvers to another object. Like a [Comment](#comment) it documents the model, but its body is a solver script kept verbatim in the project file. The editor assists writing it with a syntax kit that follows the **Target** solver property. See [External solvers](../external_solvers.md) for the solver integrations themselves.
+
+### Tree dependencies
+
+* Valid Parent Tree Object: any object of the project, except a [Comment](#comment) or [Commands](#commands) object (mount nodes do not host mount nodes).
+* Valid Child Tree Objects: None.
+
+### Insertion options
+You can use any of the following methods to insert a Commands object:
+
+* Click the **Insert Commands** item from the Definition menu.
+* Right click on an object in the tree, and choose **Insert Commands** from the pop-up context menu.
+
+Both entries require an object selected in the tree, and are unavailable while a Comment or Commands node is selected. The inserted node becomes a child of the selected host object.
+
+### Editing commands
+While a Commands object is selected, the **Commands** window opens as a tab in the central document area - the same area that hosts the FEM Project editor - and shows the body in a plain-text editor: no rich text. Keyboard focus moves to the editor, so typing can start immediately. The window is closed by its tab close button or by leaving the node; the window that was active before (typically the 3D rendering view) is then restored to its previous state and no other window changes its size. The selected **Target** solver drives the editor:
+
+* **Syntax highlighting** of keywords, comments, numbers and strings per solver. Palace decks are highlighted as JSON and openEMS decks as XML; SU2- and OpenFOAM-style `key = value` lines highlight the left-hand key.
+* **Keyword completion** while typing; press **Ctrl+Space** to list all keywords of the target. OpenFOAM, JSON and XML targets complete case-sensitively, the others case-insensitively.
+* **Hover tooltips** describing a known keyword.
+* A live **structural check** (block pairing, `key = value` shape, JSON/XML well-formedness): the first issue - errors before warnings - is reported as `Line N: ...` on the status strip and its line is marked in the editor.
+
+The script is stored verbatim for documentation and manual reuse; WELSIM does not execute it automatically.
+
+### Object properties
+The Properties View for this object include the following:
+
+| Property Name | Description |
+| ------------- | ----------- |
+| ID | A read-only field denotes the ID of this object |
+| Class Label | A read-only field denotes the class name |
+| Target | A drop-down field selecting the solver whose syntax kit drives the editor: **FrontISTR**, **Radioss**, **CalculiX**, **Elmer**, **Su2**, **OpenFOAM**, **palace**, **openEMS**, **mufem**, **LAMMPS**. The default is **FrontISTR** |
+| Commands | A plain-text field holding the script body, stored verbatim. The field may stay blank; a blank script is valid and leaves the object state **Valid** |
+
+At most **9** Commands objects can be attached to one object.
+
 ## Connections
 The Connections object is a group-type object that contains the contact pairs detected or defined between parts. The only child object type it holds is [Contact Pair](#contact-pair). See [Setting connections](connections.md) for how contact pairs are detected and solved.
 

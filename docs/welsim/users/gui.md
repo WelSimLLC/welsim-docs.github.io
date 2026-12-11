@@ -246,6 +246,8 @@ The output window prompts you with feedback concerning the results of your actio
 
 ![finite_element_analysis_welsim_output_view1](../../img/3_guide/ch3_guide_output_view1.png "An example of output window displaying messages from solver.")
 
+While a [Comment](objects.md#comment) object is selected, the **Comments** rich-text editor also opens as a tab of this pane; it hides again when the node is deselected. See [Comment](objects.md#comment).
+
 The Output window pane contains several buttons, there are:
 
 * Save Output Text: saves the output text into an external file.
