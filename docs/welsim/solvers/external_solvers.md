@@ -47,13 +47,10 @@ solver:
 | Palace | the case states the length: `"L0"`, metres per mesh unit |
 | openEMS | the control XML states it: `<RectilinearGrid DeltaUnit="...">` |
 | mufem | *mufem* reads numbers as metres, so WELSIM writes its mesh copy and its model box in metres |
-| Elmer FEM, CalculiX, OpenRadioss | material and boundary values are written in the unit system you selected, the same one the coordinates follow |
+| Elmer FEM, CalculiX, OpenRadioss | the grid keeps the model units and the material values are written in the unit system you selected, so the two halves of the case match |
 | SU2, OpenFOAM, MFEM, LAMMPS | nothing is converted: keep the coordinates and the values in one consistent set |
 
-Both measurement examples come from a millimetre unit system: a *Palace* capacitor study
-returned a terminal capacitance of 1.84167e-14 F against the metre-based 1.84167e-14 F,
-and a *mufem* study returned an energy of 9.20836e-15 J against the metre-based
-9.20836e-15 J. Each solver page has its own *Units* section.
+Each solver page has its own *Units* section.
 
 ## Elmer FEM
 

@@ -106,10 +106,10 @@ When the run finishes, WELSIM reads two kinds of SU2 output back into the study:
 
 ## Units
 
-Nothing in the *SU2* case declares a length factor: the mesh carries the model units and
-the physical values are written as you entered them. Keep the two together. If you model
-in millimetres, use values that suit millimetres, or model in metres and let the unit
-system stay metre-based, which is what SU2's own examples assume.
+Nothing in the *SU2* case declares a length factor: the mesh keeps the model units and the
+physical values are written as you entered them. Keep the two together then: model in millimetres and use values that suit millimetres, or
+model in metres and keep the unit system metre-based, which is what SU2's own examples
+assume.
 
 
 ## Limitations
