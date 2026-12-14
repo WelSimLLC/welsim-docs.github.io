@@ -18,6 +18,11 @@ The scoping method supports the geometry selection, and you can select the targe
 
 ![finite_element_analysis_welsim_bc_voltage_prop](../../img/3_guide/ch3_guide_bc_voltage_prop.png "Geometry scoping in the Voltage boundary condition Properties View.")
 
+The **Scoping Method** property switches between the two scoping modes:
+
+* **Geometry Selection** (default) — scope the condition to geometry entities, as described above.
+* **Named Selection** — scope the condition to a named group of nodes or elements. The **Named Selection** property replaces **Geometry Selection** in the Properties View and lists the named selections that exist in the model. Named selections come from a solver deck import or the **Add NameSelection** command — see [Named selections](named_selection.md).
+
 ### Tips in geometry selection
 The following describes the tips in selecting geometries for boundary and body conditions:
 

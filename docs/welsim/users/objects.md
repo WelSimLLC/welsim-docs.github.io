@@ -478,6 +478,32 @@ The Properties View for this object include the following:
 | Segments per Radius | A number field indicate the element segment per radius. The default value is **2**. The higher value, the more dense mesh |
 
 
+## Named selection
+A named selection is a named group of nodes or elements that boundary conditions and loads scope to through their **Named Selection** property. Named selections are carried over from a solver deck import, or created without members with **Add NameSelection**. See [Named selections](named_selection.md).
+
+### Tree dependencies
+
+* Valid Parent Tree Object: the Named Selections group, which is created automatically.
+* Valid Child Tree Objects: none.
+
+### Insertion options
+Right-click the **Named Selections** group in the tree and choose **Add NameSelection**. The group is created automatically the first time a named selection is needed, and it deletes only when empty.
+
+### Object properties
+The Properties View for this object include the following:
+
+| Property Name | Description |
+| ------------- | ----------- |
+| ID | A read-only field denotes the ID of this object |
+| Class Label | A read-only field denotes the class name |
+| Suppressed | A Boolean field to include (**False** - Default) or exclude (**True**) the object in the analysis |
+| Source Set | The name of the node or element set as written in the source deck |
+| Kind | **0** for a node selection, **1** for an element selection |
+| Part Index | The body the set refers to (**-1** for the whole deck) |
+| Ids | The deck-side node or element numbers the selection carries |
+
+
+
 ## Part
 The Part object defines a component of the geometry that is imported from an external CAD file. An example of Part object and properties are illustrated in Figure [fig:ch3_guide_obj_part].
 

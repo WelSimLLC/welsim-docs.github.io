@@ -172,6 +172,7 @@ nav:
       - Setting connections: welsim/users/connections.md
       - Configuring study settings: welsim/users/study.md
       - Setting up boundary conditions: welsim/users/bcs.md
+      - Named selection: welsim/users/named_selection.md
       - Using results: welsim/users/results.md
       - External solvers: welsim/external_solvers.md
       - Scripting and automation: welsim/scripting.md

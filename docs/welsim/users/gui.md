@@ -629,6 +629,14 @@ You can pick visible geometries by left clicking on the entities. A valid pickin
 
 You can hold the Ctrl or Shift key down to add or remove multiple selections from the current selections. A pick in the free space clears the current selection.
 
+#### Selection mode
+The graphics window supports two pointer-driven selection modes, switched from **View -> Selection Mode** or with the matching toolbar buttons next to the pre-selection button:
+
+* **Single Select** (default): one entity per left click, as described in *Picking* above.
+* **Box Select**: press the left mouse button and drag to draw a selection rectangle; on release, every selectable entity of the current selection filter that lies inside the rectangle is selected. A plain click without dragging still performs a normal single pick. Holding Ctrl or Shift during the gesture adds to the current selection instead of replacing it.
+
+For finite element meshes, box selection reaches only the skin that is actually visible from the current view: a rectangle dragged over a solid never selects interior or far-side nodes and elements, and skin that faces the camera but hides behind nearer geometry (the inner wall of a cavity, or a whole part behind another part) is skipped as well. This visibility rule also keeps box selection fast on large meshes.
+
 #### Selection filters
 The selection filters control the user selection mode and provide an easy interface for users to pick or select the geometry entities. A pressed button in the selection filter toolbar denotes a selectable geometry type. The following describes the filters. 
 
